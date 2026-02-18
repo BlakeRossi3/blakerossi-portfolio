@@ -90,7 +90,41 @@ const { work, images = [], abilityImages } = Astro.props;
     <!-- link buttons -->
     {work.links && work.links.length > 0 && (
       <div class="detail__links">
-        {work.links.map((l) => (
+        {work.links.map((l) => l.prominent ? (
+          <a
+            href={l.href}
+            class="detail__link-card"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${l.label} — opens in new tab`}
+          >
+            <!-- visual panel -->
+            <div class="detail__link-card__visual">
+              <svg class="detail__link-card__visual-icon" width="96" height="96" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <!-- content panel -->
+            <div class="detail__link-card__body">
+              <span class="detail__link-card__label">GitHub Pages · Live</span>
+              <span class="detail__link-card__title">
+                {l.label}
+                <svg class="detail__link-card__title-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <p class="detail__link-card__desc">8 interactive web projects live on GitHub Pages — Audio Visualizer, Procedural Botany, Mapbox Maps, and more.</p>
+              <div class="detail__link-card__pills">
+                {work.tags.slice(0, 5).map((t) => (
+                  <span class="detail__link-card__pill">{t}</span>
+                ))}
+                {work.tags.length > 5 && (
+                  <span class="detail__link-card__pill detail__link-card__pill--more">+{work.tags.length - 5} more</span>
+                )}
+              </div>
+            </div>
+          </a>
+        ) : (
           <a
             href={l.href}
             class="detail__link"

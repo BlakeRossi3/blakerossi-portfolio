@@ -23,7 +23,7 @@ export type WorkItem = {
   tags: string[];
   summary: string;
   highlights: string[];
-  links?: { label: string; href: string }[];
+  links?: { label: string; href: string; prominent?: boolean }[];
   /** Pinned to the "featured" section (legacy; kept for data compat) */
   featured?: boolean;
   /** Primary theme colour (hex) — header tint + detail gradient wash */
@@ -233,34 +233,44 @@ export const work: WorkItem[] = [
   {
     slug: "web-dev-fun",
     title: "Web Development Fun",
-    subtitle: "Web Exercises · RIT",
+    subtitle: "IGME-330 Coursework · RIT",
     year: "2024",
-    tags: ["JavaScript", "HTML/CSS", "React", "Node.js", "REST APIs", "Git"],
+    tags: ["JavaScript", "TypeScript", "HTML/CSS", "Canvas API", "Web Audio API", "Mapbox GL JS", "Webpack", "ES Modules", "Bulma CSS"],
     summary:
-      "A collection of web development exercises completed during the 2024 academic year at RIT. " +
-      "Projects ranged from interactive front-end builds to small back-end services — " +
-      "each one a chance to sharpen a different part of the full-stack toolkit.",
+      "A collection of interactive web projects built during IGME-330 at RIT — Rich Media Web App Development. " +
+      "Projects covered the Canvas API, Web Audio API, procedural generation, custom map visualisation, " +
+      "and JavaScript module bundling — each one a focused deep-dive into a different corner of the browser platform.",
     highlights: [
-      "Built interactive single-page apps with vanilla JS and React",
-      "Implemented REST API endpoints with Node.js and Express",
-      "Practised responsive layouts and accessibility best practices",
-      "Versioned every project with Git from the start",
+      "Built a custom Audio Visualizer with real-time frequency analysis, EQ controls, and canvas effects",
+      "Explored procedural generation through Algorithmic Botany — sine waves and phyllotaxis spirals",
+      "Created an interactive Canvas Screensaver with animated shapes and spraypaint interactions",
+      "Mapped RIT coffee spots using Mapbox GL JS with custom markers and camera transitions",
+      "Bundled ES modules with Webpack for a clean, dependency-managed Greeter app",
+      "Developed a Technobabble generator — random sci-fi text from composed vocabulary sets",
     ],
-    links: [{ label: "GitHub", href: "https://blakerossi3.github.io/WebDevelopment/" }],
+    links: [{ label: "Explore All Projects", href: "https://blakerossi3.github.io/WebDevelopment/", prominent: true }],
     themeColor: "#4c1d95", // violet-900
     themeAccent: "#a78bfa", // violet-400
     sections: [
       {
-        title: "Single-Page Applications",
-        body: "Built interactive SPAs using both vanilla JavaScript and React. Each project zeroed in on a different challenge — state management, dynamic rendering, client-side routing — building solid intuition for how the pieces fit together under the hood.",
+        title: "Audio Visualizer",
+        body: "The centrepiece of the course. A real-time music visualizer built on the Web Audio API and Canvas API — frequency and waveform modes, bars and circles rendered each frame, image-processing effects like colour inversion and emboss, bass and treble EQ sliders, and full-screen support. The app accepts any local MP3 file alongside a default track, and the whole visual theme was built around Mew and Mewtwo.",
       },
       {
-        title: "Back-End & REST APIs",
-        body: "Implemented lightweight API endpoints with Node.js and Express. Projects covered CRUD operations, input validation, and structured JSON responses — the fundamentals that every full-stack workflow relies on.",
+        title: "Algorithmic Botany",
+        body: "Two procedural generation explorations: the first uses sine waves to grow branching plant-like structures across the canvas; the second applies phyllotaxis — the same mathematical spiral that governs sunflower seeds and pine cones — to scatter dots in controlled, organic patterns. Both were purely canvas-driven with interactive parameter controls.",
       },
       {
-        title: "Responsive Design & Accessibility",
-        body: "Every layout was built to work cleanly across screen sizes, with semantic HTML, proper ARIA labels, and full keyboard navigability baked in from the start — not retrofitted as an afterthought.",
+        title: "Canvas Screensaver & JS Canvas",
+        body: "An animated screensaver that continuously draws and composites rectangles, arcs, and lines across the canvas. Play/pause/clear controls let you manage the animation loop, while clicking anywhere in paused mode 'spraypaint' shapes at the cursor — a hands-on exercise in canvas compositing and event-driven interactivity.",
+      },
+      {
+        title: "RIT Coffee Finder",
+        body: "A Mapbox GL JS project that plots custom markers across the RIT campus for nearby coffee spots. Buttons smoothly transition the camera between preset views — standard overhead, isometric angle, street-level zoom, and a global pullout — demonstrating custom marker data, GeoJSON loading, and programmatic camera control.",
+      },
+      {
+        title: "Webpack & ES Modules",
+        body: "A Greeter app that demonstrated the full JavaScript module bundling workflow with Webpack. The project separated concerns cleanly across ES modules — greeter logic, UI handling, and entry point — then bundled them into a single optimised output. A practical intro to the build tooling that underpins modern front-end development.",
       },
     ],
   },
