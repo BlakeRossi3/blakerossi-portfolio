@@ -126,7 +126,7 @@ a {
   z-index: 100;
   padding: 1.75rem 2rem 1.25rem;
   /* Gradient fades to transparent so cards behind it are visible */
-  background: linear-gradient(180deg, rgba(3, 7, 18, 0.88) 0%, rgba(3, 7, 18, 0.5) 65%, transparent 100%);
+  background: linear-gradient(180deg, rgba(3, 7, 18, 0.45) 0%, rgba(3, 7, 18, 0.18) 65%, transparent 100%);
   /* Shell itself is not clickable; only interactive children are */
   pointer-events: none;
 }
@@ -570,7 +570,7 @@ a {
   right: 0;
   height: 55%;
   background: radial-gradient(ellipse at 50% 0%, var(--project-color, transparent) 0%, transparent 70%);
-  opacity: 0.18;
+  opacity: 0.35;
   pointer-events: none;
   z-index: 0;
 }
@@ -621,6 +621,7 @@ a {
 
 .detail__img-wrap {
   position: relative;
+  height: 280px;
   border-radius: 1rem;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.07);
@@ -635,10 +636,10 @@ a {
 
 .detail__img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
-  max-height: 360px;
   object-fit: cover;
+  object-position: center top;
 }
 
 /* ── gradient placeholder (projects with no image assets) ── */
