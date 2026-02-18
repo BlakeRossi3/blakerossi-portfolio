@@ -47,6 +47,13 @@ import NS_Win        from "../assets/No Signal/no_signal_game_win_.png";
 import WD_Spiral   from "../assets/WebDev/Screenshot 2026-02-05 112030.png";
 import WD_Abstract from "../assets/WebDev/77fe504d-0fdc-4321-9f83-f4b1790e2f64_rw_1200.png";
 
+// Perfect Powerlifting
+import PP_Blake    from "../assets/PerfectPowerlifting/blake1.jpeg";
+import PP_Wordmark from "../assets/PerfectPowerlifting/wordmark-whitegold.png";
+import PP_Emblem   from "../assets/PerfectPowerlifting/emblem-whitegold.png";
+import PP_Program  from "../assets/PerfectPowerlifting/14WeekPeak.png";
+import PP_Video    from "../assets/PerfectPowerlifting/logo-animation.mp4";
+
 // ─── ability carousel items (Reset) ──────────────────────────────────────────
 const resetAbilities = [
   {
@@ -77,6 +84,7 @@ const imageMap: Record<string, {
   gallery: string[];
   heroFit?: string;
   heroPosition?: string;
+  heroVideo?: string;
   abilityImages?: typeof resetAbilities;
 }> = {
   lionheart: {
@@ -110,6 +118,17 @@ const imageMap: Record<string, {
     ],
     heroFit: "contain",
     abilityImages: resetAbilities,
+  },
+  "perfect-powerlifting": {
+    hero:      PP_Blake.src,
+    heroVideo: PP_Video as unknown as string,
+    gallery: [
+      PP_Blake.src,     // [0] hero
+      PP_Blake.src,     // [1] → "Why Perfect Powerlifting Exists"
+      PP_Program.src,   // [2] → "The Shop & Program Delivery"
+      PP_Emblem.src,    // [3] → "Coaching Results"
+      PP_Wordmark.src,  // [4] → "The Brand"
+    ],
   },
   "web-dev-fun": {
     hero:    WD_Spiral.src,
@@ -154,6 +173,7 @@ const imageMap: Record<string, {
             heroImage={imageMap[item.slug]?.hero}
             heroFit={imageMap[item.slug]?.heroFit}
             heroPosition={imageMap[item.slug]?.heroPosition}
+            heroVideo={imageMap[item.slug]?.heroVideo}
             index={i}
           />
         </div>

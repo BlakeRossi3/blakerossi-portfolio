@@ -125,7 +125,7 @@ export const work: WorkItem[] = [
       },
     ],
   },
-  // ── 3. RESET ─────────────────────────────────────────────
+  // ── 4. RESET ─────────────────────────────────────────────
   {
     slug: "reset",
     title: "RESET",
@@ -182,7 +182,51 @@ export const work: WorkItem[] = [
       },
     ],
   },
-
+  // ── 5. Web Development Fun ──────────────────────────────
+  {
+    slug: "web-dev-fun",
+    title: "Web Development Fun",
+    subtitle: "IGME-330 Coursework · RIT",
+    year: "2024",
+    tags: ["JavaScript", "TypeScript", "HTML/CSS", "Canvas API", "Web Audio API", "Mapbox GL JS", "Webpack", "ES Modules", "Bulma CSS"],
+    summary:
+      "A collection of interactive web projects built during IGME-330 at RIT — Rich Media Web App Development. " +
+      "Projects covered the Canvas API, Web Audio API, procedural generation, custom map visualisation, " +
+      "and JavaScript module bundling — each one a focused deep-dive into a different corner of the browser platform.",
+    highlights: [
+      "Built a custom Audio Visualizer with real-time frequency analysis, EQ controls, and canvas effects",
+      "Explored procedural generation through Algorithmic Botany — sine waves and phyllotaxis spirals",
+      "Created an interactive Canvas Screensaver with animated shapes and spraypaint interactions",
+      "Mapped RIT coffee spots using Mapbox GL JS with custom markers and camera transitions",
+      "Bundled ES modules with Webpack for a clean, dependency-managed Greeter app",
+      "Developed a Technobabble generator — random sci-fi text from composed vocabulary sets",
+    ],
+    links: [{ label: "Explore All Projects", href: "https://blakerossi3.github.io/WebDevelopment/", prominent: true }],
+    themeColor: "#4c1d95", // violet-900
+    themeAccent: "#a78bfa", // violet-400
+    sections: [
+      {
+        title: "Audio Visualizer",
+        body: "The centrepiece of the course. A real-time music visualizer built on the Web Audio API and Canvas API — frequency and waveform modes, bars and circles rendered each frame, image-processing effects like colour inversion and emboss, bass and treble EQ sliders, and full-screen support. The app accepts any local MP3 file alongside a default track, and the whole visual theme was built around Mew and Mewtwo.",
+      },
+      {
+        title: "Algorithmic Botany",
+        body: "Two procedural generation explorations: the first uses sine waves to grow branching plant-like structures across the canvas; the second applies phyllotaxis — the same mathematical spiral that governs sunflower seeds and pine cones — to scatter dots in controlled, organic patterns. Both were purely canvas-driven with interactive parameter controls.",
+      },
+      {
+        title: "Canvas Screensaver & JS Canvas",
+        body: "An animated screensaver that continuously draws and composites rectangles, arcs, and lines across the canvas. Play/pause/clear controls let you manage the animation loop, while clicking anywhere in paused mode 'spraypaint' shapes at the cursor — a hands-on exercise in canvas compositing and event-driven interactivity.",
+      },
+      {
+        title: "RIT Coffee Finder",
+        body: "A Mapbox GL JS project that plots custom markers across the RIT campus for nearby coffee spots. Buttons smoothly transition the camera between preset views — standard overhead, isometric angle, street-level zoom, and a global pullout — demonstrating custom marker data, GeoJSON loading, and programmatic camera control.",
+      },
+      {
+        title: "Webpack & ES Modules",
+        body: "A Greeter app that demonstrated the full JavaScript module bundling workflow with Webpack. The project separated concerns cleanly across ES modules — greeter logic, UI handling, and entry point — then bundled them into a single optimised output. A practical intro to the build tooling that underpins modern front-end development.",
+      },
+    ],
+  },
   // ── 4. Astro Outlaw ──────────────────────────────────────
   {
     slug: "astro-outlaw",
@@ -229,48 +273,45 @@ export const work: WorkItem[] = [
 
 
 
-  // ── 5. Web Development Fun ──────────────────────────────
+
+    // ── 3. Perfect Powerlifting ──────────────────────────────
   {
-    slug: "web-dev-fun",
-    title: "Web Development Fun",
-    subtitle: "IGME-330 Coursework · RIT",
-    year: "2024",
-    tags: ["JavaScript", "TypeScript", "HTML/CSS", "Canvas API", "Web Audio API", "Mapbox GL JS", "Webpack", "ES Modules", "Bulma CSS"],
+    slug: "perfect-powerlifting",
+    title: "Perfect Powerlifting",
+    subtitle: "Founder & Developer · Coaching Brand & E-Commerce Platform",
+    year: "Summer 2025",
+    tags: ["SvelteKit", "TypeScript", "Tailwind CSS", "Stripe", "DaisyUI", "Vite", "Brand Design"],
     summary:
-      "A collection of interactive web projects built during IGME-330 at RIT — Rich Media Web App Development. " +
-      "Projects covered the Canvas API, Web Audio API, procedural generation, custom map visualisation, " +
-      "and JavaScript module bundling — each one a focused deep-dive into a different corner of the browser platform.",
+      "A full-stack coaching brand and e-commerce site built to scale a personal powerlifting coaching operation. " +
+      "What started as helping teammates on RIT's powerlifting team grew to coaching 12 athletes simultaneously — " +
+      "demanding a real brand, real infrastructure, and real products. Perfect Powerlifting is the result.",
     highlights: [
-      "Built a custom Audio Visualizer with real-time frequency analysis, EQ controls, and canvas effects",
-      "Explored procedural generation through Algorithmic Botany — sine waves and phyllotaxis spirals",
-      "Created an interactive Canvas Screensaver with animated shapes and spraypaint interactions",
-      "Mapped RIT coffee spots using Mapbox GL JS with custom markers and camera transitions",
-      "Bundled ES modules with Webpack for a clean, dependency-managed Greeter app",
-      "Developed a Technobabble generator — random sci-fi text from composed vocabulary sets",
+      "Built a Stripe-integrated e-commerce shop selling downloadable training programs",
+      "Designed the full brand identity — wordmark, emblem, and lettermark in black, white, and gold",
+      "Google Sheets-backed program delivery on purchase via Stripe webhooks",
+      "Six programs spanning beginner through advanced powerlifting, bodybuilding, and meet peaking",
+      "Coached 12 athletes simultaneously — custom programs, meet handling, form review, and diet guidance",
+      "Athletes added 290 lbs to their total in a year, competed at nationals, and broke personal records",
     ],
-    links: [{ label: "Explore All Projects", href: "https://blakerossi3.github.io/WebDevelopment/", prominent: true }],
-    themeColor: "#4c1d95", // violet-900
-    themeAccent: "#a78bfa", // violet-400
+    links: [{ label: "powerliftingperfect.com", href: "https://powerliftingperfect.com" }],
+    themeColor: "#1a1200",
+    themeAccent: "#c9a227",
     sections: [
       {
-        title: "Audio Visualizer",
-        body: "The centrepiece of the course. A real-time music visualizer built on the Web Audio API and Canvas API — frequency and waveform modes, bars and circles rendered each frame, image-processing effects like colour inversion and emboss, bass and treble EQ sliders, and full-screen support. The app accepts any local MP3 file alongside a default track, and the whole visual theme was built around Mew and Mewtwo.",
+        title: "Why Perfect Powerlifting Exists",
+        body: "It started simple — I wanted to help my teammates on RIT's powerlifting team. That grew fast. At peak I was coaching 12 athletes at once: writing fully customized programs for each, reviewing lift footage at home and in the gym, constant text updates on form and diet, coaching at meets as a handler, and providing emotional support through the grind. I needed a brand that matched those ambitions, so I built one.",
       },
       {
-        title: "Algorithmic Botany",
-        body: "Two procedural generation explorations: the first uses sine waves to grow branching plant-like structures across the canvas; the second applies phyllotaxis — the same mathematical spiral that governs sunflower seeds and pine cones — to scatter dots in controlled, organic patterns. Both were purely canvas-driven with interactive parameter controls.",
+        title: "The Shop & Program Delivery",
+        body: "The e-commerce side runs on Stripe with full webhook integration. When a lifter purchases a program, a webhook fires, validates the payment, and delivers a custom Google Sheets training document directly to their inbox. Programs run from $30–$40 and cover beginner through advanced powerlifting, hypertrophy, and meet peaking. The shop is clean, fast, and built to convert.",
       },
       {
-        title: "Canvas Screensaver & JS Canvas",
-        body: "An animated screensaver that continuously draws and composites rectangles, arcs, and lines across the canvas. Play/pause/clear controls let you manage the animation loop, while clicking anywhere in paused mode 'spraypaint' shapes at the cursor — a hands-on exercise in canvas compositing and event-driven interactivity.",
+        title: "Coaching Results",
+        body: "John D. went from a 1235 total to a 1525 — a 290-pound improvement in just over a year, with measurable squat form corrections along the way. Lauren M. added 100 lbs to her total in 16 weeks and competed at nationals in the 60kg Junior Raw class. Chase B. holds a 1282 total and continues to climb. Every program is built around the athlete's equipment, schedule, and goals — no templates, no guesswork.",
       },
       {
-        title: "RIT Coffee Finder",
-        body: "A Mapbox GL JS project that plots custom markers across the RIT campus for nearby coffee spots. Buttons smoothly transition the camera between preset views — standard overhead, isometric angle, street-level zoom, and a global pullout — demonstrating custom marker data, GeoJSON loading, and programmatic camera control.",
-      },
-      {
-        title: "Webpack & ES Modules",
-        body: "A Greeter app that demonstrated the full JavaScript module bundling workflow with Webpack. The project separated concerns cleanly across ES modules — greeter logic, UI handling, and entry point — then bundled them into a single optimised output. A practical intro to the build tooling that underpins modern front-end development.",
+        title: "The Brand",
+        body: "Perfect Powerlifting needed a visual identity that felt premium and earned. I built the brand from the ground up — wordmark, emblem, and lettermark, each in black, white, and black-and-gold. The animated logo was designed to open the site with impact. The palette and typography reference the sport's culture of discipline and earned excellence.",
       },
     ],
   },
