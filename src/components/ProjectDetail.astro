@@ -13,6 +13,11 @@ interface Props {
 }
 
 const { work, images = [], abilityImages } = Astro.props;
+
+// Dedupe + filter empties for the top hero gallery so the same image
+// can never render side-by-side. Section pairings still use `images`
+// directly via [i+1], so per-section reuse is preserved.
+const galleryImages = Array.from(new Set(images.slice(0, 3).filter(Boolean)));
 ---
 
 <section
@@ -33,9 +38,9 @@ const { work, images = [], abilityImages } = Astro.props;
   </button>
 
   <!-- ── gallery or gradient placeholder ── -->
-  {images.length > 0 ? (
+  {galleryImages.length > 0 ? (
     <div class="detail__gallery">
-      {images.slice(0, 3).map((src, i) => (
+      {galleryImages.map((src, i) => (
         <div class="detail__img-wrap" style={`--img-delay: ${i * 90}ms;`}>
           <img
             src={src}

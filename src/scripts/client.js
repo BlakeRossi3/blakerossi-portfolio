@@ -287,9 +287,13 @@ document.querySelectorAll("[data-action='close']").forEach((btn) => {
   btn.addEventListener("click", closeProject);
 });
 
-// Escape key closes the active detail
+// Escape key closes the active detail (lightbox handler runs first; if it consumes
+// the press, the lightbox closes and this is skipped via lightbox--visible check)
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && activeProject) closeProject();
+  if (e.key !== "Escape" || !activeProject) return;
+  const lb = document.getElementById("lightbox");
+  if (lb?.classList.contains("lightbox--visible")) return;
+  closeProject();
 });
 
 // ─── focus trap while a detail is open ─────────────────────────────────────
@@ -318,7 +322,58 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ═══════════════════════════════════════════════════════════
-// 9.  SPOTLIGHT CURSOR GLOW
+// 9.  IMAGE LIGHTBOX  (detail-panel images only — never the home grid)
+// ═══════════════════════════════════════════════════════════
+(function initLightbox() {
+  const lightbox = document.getElementById("lightbox");
+  if (!lightbox) return;
+
+  const lightboxImg   = lightbox.querySelector(".lightbox__img");
+  const lightboxClose = lightbox.querySelector(".lightbox__close");
+
+  function openLightbox(src, alt) {
+    if (!src) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || "";
+    lightbox.classList.add("lightbox--visible");
+    lightbox.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("lightbox--visible");
+    lightbox.setAttribute("aria-hidden", "true");
+  }
+
+  // Delegate click on every detail-panel image (gallery + section pairings).
+  // Carousel and home-grid images are not matched, so they stay non-clickable.
+  document.addEventListener("click", (e) => {
+    const target = e.target;
+    if (!(target instanceof HTMLImageElement)) return;
+    if (!target.matches(".detail__img, .detail__section__img")) return;
+    openLightbox(target.currentSrc || target.src, target.alt);
+  });
+
+  // Click overlay (or close button) dismisses
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightboxImg) return; // clicking the image itself shouldn't close
+    closeLightbox();
+  });
+
+  lightboxClose?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeLightbox();
+  });
+
+  // Escape closes the lightbox first (project-detail escape handler defers)
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && lightbox.classList.contains("lightbox--visible")) {
+      closeLightbox();
+    }
+  });
+})();
+
+// ═══════════════════════════════════════════════════════════
+// 10. SPOTLIGHT CURSOR GLOW
 // ═══════════════════════════════════════════════════════════
 (function initSpotlight() {
   const attached = new WeakSet();

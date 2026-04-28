@@ -47,6 +47,20 @@ import NS_Win        from "../assets/No Signal/no_signal_game_win_.png";
 import WD_Spiral   from "../assets/WebDev/Screenshot 2026-02-05 112030.png";
 import WD_Abstract from "../assets/WebDev/77fe504d-0fdc-4321-9f83-f4b1790e2f64_rw_1200.png";
 
+// Movie Master
+import MM_Home      from "../assets/MovieMaster/Home.png";
+import MM_Catalogue from "../assets/MovieMaster/Catalogue.png";
+import MM_Chat      from "../assets/MovieMaster/Chat.png";
+import MM_Summary   from "../assets/MovieMaster/Summary.png";
+import MM_Translate from "../assets/MovieMaster/Translate.png";
+
+// Enterprise AI Systems (SWEN 566)
+import EAI_AgentTools from "../assets/EnterpriseAI/AgentTools.png";
+import EAI_Training   from "../assets/EnterpriseAI/Training.png";
+import EAI_Receipts   from "../assets/EnterpriseAI/Receipts.png";
+import EAI_Summarizer from "../assets/EnterpriseAI/Summarizer.png";
+import EAI_Speech     from "../assets/EnterpriseAI/Speech.png";
+
 // Perfect Powerlifting
 import PP_Blake    from "../assets/PerfectPowerlifting/blake1.jpeg";
 import PP_Wordmark from "../assets/PerfectPowerlifting/wordmark-whitegold.png";
@@ -123,7 +137,7 @@ const imageMap: Record<string, {
     hero:      PP_Blake.src,
     heroVideo: PP_Video as unknown as string,
     gallery: [
-      PP_Blake.src,     // [0] hero
+      PP_Wordmark.src,  // [0] detail hero gallery — wordmark sets the brand tone
       PP_Blake.src,     // [1] → "Why Perfect Powerlifting Exists"
       PP_Program.src,   // [2] → "The Shop & Program Delivery"
       PP_Emblem.src,    // [3] → "Coaching Results"
@@ -133,6 +147,36 @@ const imageMap: Record<string, {
   "web-dev-fun": {
     hero:    WD_Spiral.src,
     gallery: [WD_Spiral.src, WD_Abstract.src],
+  },
+  "movie-master": {
+    hero:    MM_Home.src,
+    // gallery[0]=hero, then [i+1] pairs with section[i]:
+    // 1→Movie Browser, 2→AI Chat, 3→Summaries, 4→Translation,
+    // 5→Ratings(text-only), 6→Infrastructure(text-only)
+    gallery: [
+      MM_Home.src,       // [0] hero
+      MM_Catalogue.src,  // [1] → "The Movie Browser"
+      MM_Chat.src,       // [2] → "AI Chat Assistant"
+      MM_Summary.src,    // [3] → "Summaries"
+      MM_Translate.src,  // [4] → "Translation"
+      "",                // [5] → "Ratings & Recommendations"
+      "",                // [6] → "Infrastructure & Deployment"
+    ],
+  },
+  "swen566-ai-systems": {
+    hero:    EAI_AgentTools.src,
+    // gallery[0]=hero, then [i+1] pairs with section[i]:
+    // 1→Conversational Agents, 2→Computer Vision, 3→Document Intelligence,
+    // 4→Language Services, 5→Speech & Foundry Activities
+    gallery: [
+      EAI_AgentTools.src,  // [0] hero
+      EAI_AgentTools.src,  // [1] → "Conversational Agents"
+      EAI_Training.src,    // [2] → "Computer Vision"
+      EAI_Receipts.src,    // [3] → "Document Intelligence"
+      EAI_Summarizer.src,  // [4] → "Language Services"
+      EAI_Speech.src,      // [5] → "Speech & Foundry Activities"
+    ],
+    heroFit: "contain",
   },
   "no-signal": {
     hero:    NS_Menu.src,
@@ -191,6 +235,16 @@ const imageMap: Record<string, {
         abilityImages={imageMap[item.slug]?.abilityImages}
       />
     ))}
+  </div>
+
+  <!-- ── lightbox overlay (shared; opens when a detail-panel image is clicked) ── -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-label="Expanded image" aria-hidden="true">
+    <button class="lightbox__close" type="button" aria-label="Close expanded image">
+      <svg width="20" height="20" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
+    </button>
+    <img class="lightbox__img" src="" alt="" />
   </div>
 
   <footer id="contact-cta" class="contact-cta" aria-label="Contact">

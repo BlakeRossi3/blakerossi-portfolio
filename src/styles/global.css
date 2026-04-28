@@ -640,6 +640,75 @@ a {
   display: block;
   object-fit: cover;
   object-position: center top;
+  cursor: zoom-in;
+}
+
+.detail__section__img {
+  cursor: zoom-in;
+}
+
+/* ── lightbox overlay (clickable detail-panel images expand into this) ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  background: rgba(5, 5, 8, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  cursor: zoom-out;
+}
+
+.lightbox--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox__img {
+  max-width: 95vw;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 0.625rem;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+  transform: scale(0.96);
+  transition: transform 0.25s ease;
+}
+
+.lightbox--visible .lightbox__img {
+  transform: scale(1);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.lightbox__close:hover,
+.lightbox__close:focus-visible {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.06);
+  outline: none;
 }
 
 /* ── gradient placeholder (projects with no image assets) ── */
@@ -1081,6 +1150,18 @@ a {
     var(--project-color, #1a1a2e) 0%,
     rgba(0, 0, 0, 0.6) 100%
   );
+}
+
+/* Enterprise AI Systems: code screenshots need to render large enough to read */
+[data-detail="swen566-ai-systems"] .detail__section__img-wrap {
+  width: 62%;
+}
+[data-detail="swen566-ai-systems"] .detail__section__img,
+[data-detail="swen566-ai-systems"] .detail__section__img[style*="contain"] {
+  max-height: 640px;
+  height: auto;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.35);
 }
 
 .detail__section__text {

@@ -39,21 +39,24 @@ export const work: WorkItem[] = [
   {
     slug: "lionheart",
     title: "Lionheart",
-    subtitle: "Developer · AI-Powered Athletic Intelligence",
+    subtitle: "AI Athletic Intelligence · OpenAI + SvelteKit + .NET",
     year: "2025–Present",
     tags: [
+      "OpenAI",
+      "LLM Integration",
+      "Prompt Engineering",
+      "AI-Generated Programs",
       "SvelteKit",
       "TypeScript",
       "C#/.NET",
       "Entity Framework Core",
       "SQLite",
-      "OpenAI",
       "Tailwind CSS",
     ],
     summary:
-      "A comprehensive athletic intelligence platform designed to centralise, contextualise, and analyse data influencing athletic performance. " +
-      "Unlike traditional fitness apps, Lionheart captures training, lifestyle, recovery, and subjective experience in a unified system — " +
-      "powered by AI to surface insights no single metric can reveal.",
+      "An AI-powered athletic intelligence platform built around an OpenAI chat agent that reasons over an athlete's full context — " +
+      "training logs, wearables, recovery, injuries, sleep, and subjective notes. Where traditional fitness apps surface single metrics, " +
+      "Lionheart unifies everything into one timeline and lets a language model generate the insights, programs, and feedback no single data point can reveal.",
     highlights: [
       "Unified data aggregation across training logs, wearables, injury notes, and journaling",
       "AI / LLM integration for intelligent analysis over full athlete context",
@@ -89,7 +92,69 @@ export const work: WorkItem[] = [
     ],
   },
 
-  // ── 2. NHL Area Code Blackout Lookup ─────────────────────
+  // ── 2. Movie Master ──────────────────────────────────────
+  {
+    slug: "movie-master",
+    title: "Movie Master",
+    subtitle: "AI Movie Companion · Azure Foundry + FastAPI + React",
+    year: "Spring 2026",
+    tags: [
+      "Azure AI Foundry",
+      "Azure AI Language",
+      "Azure AI Translator",
+      "Prompt Engineering",
+      "FastAPI",
+      "Python",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Terraform",
+      "TMDB / OMDB",
+    ],
+    summary:
+      "An AI-first movie companion built around an Azure AI Foundry prompt agent, with TMDB / OMDB powering a fast browser layer underneath. " +
+      "Users chat with an AI movie expert, generate on-demand plot summaries through Azure AI Language, translate any reply through Azure Translator, " +
+      "and rate films to feed a recommendation loop — every AI service brokered through the FastAPI backend so credentials never touch the browser.",
+    highlights: [
+      "FastAPI backend orchestrating TMDB, OMDB, Azure AI Foundry, Azure Language, and Azure Translator",
+      "React + Vite frontend with a chat launcher, movie library, search, ratings, and recommendation views",
+      "Azure AI Foundry prompt-agent integration with graceful fallback when credentials are absent",
+      "Azure Language service for on-demand summaries of long-form movie metadata",
+      "Azure Translator pipeline for in-app translation across summaries and chat replies",
+      "Terraform-provisioned Azure stack — Foundry account, project, model deployment, Language, and Translator",
+    ],
+    // TODO: add a public link (GitHub mirror) once the repo is published — the RIT GitLab remote isn't publicly accessible.
+    themeColor: "#7f1d1d", // red-900 — cinema crimson
+    themeAccent: "#f87171", // red-400 — marquee glow
+    sections: [
+      {
+        title: "The Movie Browser",
+        body: "The front door of the app. Users search TMDB / OMDB through a single unified query, browse rich detail pages, and save titles into a personal library. The React + Vite frontend keeps interactions snappy, while the FastAPI backend normalises responses from multiple movie providers into a single clean shape.",
+      },
+      {
+        title: "AI Chat Assistant",
+        body: "A floating chat launcher sits on every page, backed by Azure AI Foundry. The prompt agent is provisioned through a dedicated Python helper that reads instructions from disk and versions them in Foundry — so the assistant's behaviour is source-controlled. When credentials are absent, a clean fallback mode keeps the UI usable without breaking the dev loop.",
+      },
+      {
+        title: "Summaries",
+        body: "Long plot synopses are compressed on demand by Azure AI Language, giving users a readable at-a-glance version without losing the original. The FastAPI backend brokers the call so keys never touch the browser, and the result is cached against the source title to keep repeat reads instant.",
+      },
+      {
+        title: "Translation",
+        body: "Azure Translator layers on top of summaries and chat — any reply can be translated into another language without leaving the page. Source and target languages are picked client-side, but the call itself is routed through the backend so credentials stay server-side.",
+      },
+      {
+        title: "Ratings & Recommendations",
+        body: "Users rate what they watch, and those ratings feed a recommendation service that surfaces titles matching their taste. It's a small feedback loop, but it ties the whole app together — search becomes library, library becomes signal, signal becomes suggestions.",
+      },
+      {
+        title: "Infrastructure & Deployment",
+        body: "The entire Azure footprint — Foundry account, Foundry project, model deployment, Language resource, Translator resource — is defined in Terraform under the project's `terraform/` directory. A single `terraform apply` produces a ready-to-paste backend env block, and a PowerShell bootstrap script spins up the full dev environment (backend venv, frontend deps, both servers) with one command.",
+      },
+    ],
+  },
+
+  // ── 3. NHL Area Code Blackout Lookup ─────────────────────
   {
     slug: "nhl-area-code-blackout",
     title: "Area Code Blackout Lookup",
@@ -182,7 +247,70 @@ export const work: WorkItem[] = [
       },
     ],
   },
-  // ── 5. Web Development Fun ──────────────────────────────
+  // ── 5. SWEN 566 — Enterprise AI Systems ──────────────────
+  {
+    slug: "swen566-ai-systems",
+    title: "Enterprise AI Systems",
+    subtitle: "Azure AI Stack · 9 Projects · RIT SWEN 566",
+    year: "Spring 2026",
+    tags: [
+      "Azure AI Foundry",
+      "Azure AI Vision",
+      "Azure AI Document Intelligence",
+      "Azure AI Speech",
+      "Azure AI Language",
+      "Azure AI Translator",
+      "Prompt Engineering",
+      "Ollama",
+      "Local LLMs",
+      "Python",
+      "Node.js",
+    ],
+    summary:
+      "A nine-project tour through Azure's AI stack, built across RIT's SWEN 566 — Enterprise AI Systems. Each module ships against a different service: " +
+      "conversational agents on Azure AI Foundry, custom vision and OCR on Azure AI Vision, document intelligence over real-world receipts, " +
+      "speech-to-text and text-to-speech on Azure AI Speech, plus on-demand summarization and translation. A hands-on map of the tooling powering enterprise AI integration.",
+    highlights: [
+      "Conversational agent combining Azure AI Foundry with a local Ollama model for hybrid online/offline inference",
+      "Azure Custom Vision project — end-to-end training pipeline for a multi-class jellyfish classifier",
+      "Object detection + OCR modules built on Azure Computer Vision for real-world image analysis",
+      "Receipt parser using Azure Document Intelligence with normalised pricing and abbreviation expansion",
+      "Text summarization and multi-language translation via Azure Language and Azure Translator",
+      "Voice interface built on Azure Speech — speech-to-text, text-to-speech, and recorded clip analysis",
+    ],
+    // TODO: add a public link (GitHub mirror or course showcase) once available — the RIT GitLab isn't publicly accessible.
+    themeColor: "#1e3a8a", // blue-900 — Azure-inspired deep navy
+    themeAccent: "#60a5fa", // blue-400 — bright service accent
+    sections: [
+      {
+        title: "Conversational Agents",
+        body: "Two agents explored different sides of the same problem. One wires Azure AI Foundry prompt agents into a full Python pipeline, managing versions and deployments. The other runs locally against an Ollama model with a hand-curated library of books, albums, and songs — a reminder that not every good AI system needs a cloud round-trip.",
+        imgFit: "contain",
+      },
+      {
+        title: "Computer Vision",
+        body: "Three separate modules covering the full Azure vision stack. The training project builds a Custom Vision classifier from scratch — uploading images, tagging them, iterating on the model, and publishing a named prediction endpoint. The object detection module consumes that endpoint in production-style inference. The OCR module layers in text extraction for documents and signage.",
+        imgFit: "contain",
+      },
+      {
+        title: "Document Intelligence",
+        body: "A receipt parser built on Azure's Document Intelligence service. It ingests a folder of real-world receipts, extracts line items, expands cryptic grocery abbreviations into readable names (gv → Great Value, bkf st → Breakfast Sandwich), and tallies totals — a practical glimpse into how enterprise document pipelines turn messy scans into structured data.",
+        imgFit: "contain",
+      },
+      {
+        title: "Language Services",
+        body: "Two focused utilities. The summarizer compresses long-form text through Azure AI Language, while the translator module routes content through Azure Translator across source and target languages. Both are simple by design — the goal was to exercise the services cleanly and show how they drop into a larger app's backend.",
+        imgFit: "contain",
+      },
+      {
+        title: "Speech & Foundry Activities",
+        body: "The voice module works with Azure Speech — recording sound clips, running speech-to-text, and generating synthesised audio responses. Alongside it, the MS Foundry activities explore the same prompt-agent workflow from both Python and Node.js, giving a feel for how Foundry fits into polyglot enterprise environments.",
+        imgFit: "contain",
+      },
+    ],
+  },
+
+  // ── 6. Web Development Fun ──────────────────────────────
   {
     slug: "web-dev-fun",
     title: "Web Development Fun",
